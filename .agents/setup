@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+marker="$HOME/.cache/delta-runner-snapshot-test/prepared-at"
+
+echo "Delta Runner setup started in $PWD"
+if [[ -f "$marker" ]]; then
+  echo "Found the marker restored from a cached snapshot:"
+  cat "$marker"
+else
+  echo "No cached marker found; this machine started from the base E2B template."
+fi
+
+for step in 1 2 3 4 5; do
+  echo "Preparing test environment, step $step of 5..."
+  sleep 1
+done
+
+mkdir -p "$(dirname "$marker")"
+printf 'prepared at %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$marker"
+echo "Delta Runner setup completed successfully."
